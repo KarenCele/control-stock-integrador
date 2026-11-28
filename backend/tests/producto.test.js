@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
+﻿import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import request from "supertest";
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
@@ -11,7 +11,7 @@ beforeAll(async () => {
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
   await mongoose.connect(uri);
-});
+}, 120000);
 
 afterAll(async () => {
   await mongoose.disconnect();
@@ -29,7 +29,7 @@ describe("API de Control de Stock - Productos", () => {
     const resCreate = await request(app)
       .post("/api/productos")
       .send({
-        nombre: "Proteína Whey 1kg",
+        nombre: "ProteÃ­na Whey 1kg",
         precio: 45000,
         stock: 10,
         stockMinimo: 3,
@@ -37,7 +37,7 @@ describe("API de Control de Stock - Productos", () => {
 
     expect(resCreate.status).toBe(201);
     expect(resCreate.body.data).toMatchObject({
-      nombre: "Proteína Whey 1kg",
+      nombre: "ProteÃ­na Whey 1kg",
       precio: 45000,
       stock: 10,
       stockMinimo: 3,
@@ -107,21 +107,21 @@ describe("API de Control de Stock - Productos", () => {
     expect(resCero.body.error).toBeDefined();
   });
 
-  it("lista productos bajo stock mínimo ordenados por urgencia", async () => {
-    // Producto A: stock 5, mínimo 6 -> faltan 1 (ratio 5/6)
+  it("lista productos bajo stock mÃ­nimo ordenados por urgencia", async () => {
+    // Producto A: stock 5, mÃ­nimo 6 -> faltan 1 (ratio 5/6)
     await request(app)
       .post("/api/productos")
       .send({ nombre: "Avena", precio: 3000, stock: 5, stockMinimo: 6 });
 
-    // Producto B: stock 1, mínimo 10 -> faltan 9 (ratio 0.1, más urgente)
+    // Producto B: stock 1, mÃ­nimo 10 -> faltan 9 (ratio 0.1, mÃ¡s urgente)
     await request(app)
       .post("/api/productos")
       .send({ nombre: "Glutamina", precio: 18000, stock: 1, stockMinimo: 10 });
 
-    // Producto C: stock 10, mínimo 5 -> no está bajo mínimo
+    // Producto C: stock 10, mÃ­nimo 5 -> no estÃ¡ bajo mÃ­nimo
     await request(app)
       .post("/api/productos")
-      .send({ nombre: "Multivitamínico", precio: 12000, stock: 10, stockMinimo: 5 });
+      .send({ nombre: "MultivitamÃ­nico", precio: 12000, stock: 10, stockMinimo: 5 });
 
     const res = await request(app).get("/api/productos/bajo-stock");
 
@@ -131,7 +131,7 @@ describe("API de Control de Stock - Productos", () => {
     expect(res.body.data[1].nombre).toBe("Avena");
   });
 
-  it("responde 400 ante ID inválido y 404 ante ID inexistente", async () => {
+  it("responde 400 ante ID invÃ¡lido y 404 ante ID inexistente", async () => {
     const resInvalido = await request(app)
       .patch("/api/productos/id-no-valido/vender")
       .send({ cantidad: 1 });
@@ -148,3 +148,4 @@ describe("API de Control de Stock - Productos", () => {
     expect(resInexistente.body.error).toBeDefined();
   });
 });
+
