@@ -1,0 +1,8 @@
+{
+  "name": "control-stock-integrador",
+  "private": true,
+  "scripts": {
+    "test:e2e": "npm --prefix e2e run test",
+    "test:all": "npm --prefix backend test && npm --prefix frontend test --if-present && npm run test:e2e"
+  }
+}
