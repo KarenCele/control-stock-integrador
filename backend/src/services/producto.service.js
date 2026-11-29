@@ -26,8 +26,17 @@ export async function listarProductos() {
 export async function venderProducto(id, cantidad) {
   validarObjectId(id);
 
-  if (typeof cantidad !== "number" || Number.isNaN(cantidad) || cantidad <= 0) {
-    throw crearError(400, "INVALID_QUANTITY", "La cantidad a vender debe ser mayor que 0");
+  if (
+    typeof cantidad !== "number" ||
+    Number.isNaN(cantidad) ||
+    !Number.isInteger(cantidad) ||
+    cantidad <= 0
+  ) {
+    throw crearError(
+      400,
+      "INVALID_QUANTITY",
+      "La cantidad a vender debe ser un entero mayor que 0"
+    );
   }
 
   const producto = await Producto.findById(id);
@@ -51,8 +60,17 @@ export async function venderProducto(id, cantidad) {
 export async function reponerProducto(id, cantidad) {
   validarObjectId(id);
 
-  if (typeof cantidad !== "number" || Number.isNaN(cantidad) || cantidad <= 0) {
-    throw crearError(400, "INVALID_QUANTITY", "La cantidad a reponer debe ser mayor que 0");
+  if (
+    typeof cantidad !== "number" ||
+    Number.isNaN(cantidad) ||
+    !Number.isInteger(cantidad) ||
+    cantidad <= 0
+  ) {
+    throw crearError(
+      400,
+      "INVALID_QUANTITY",
+      "La cantidad a reponer debe ser un entero mayor que 0"
+    );
   }
 
   const producto = await Producto.findById(id);
@@ -70,7 +88,6 @@ export async function listarBajoStockMinimo() {
     $expr: { $lt: ["$stock", "$stockMinimo"] },
   });
 
-  // Ordenamos por urgencia: menor proporción stock/stockMinimo primero y, si empatan, mayor faltante
   return productos.sort((a, b) => {
     const ratioA = a.stockMinimo > 0 ? a.stock / a.stockMinimo : 0;
     const ratioB = b.stockMinimo > 0 ? b.stock / b.stockMinimo : 0;
