@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
+﻿import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import request from "supertest";
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
@@ -108,17 +108,14 @@ describe("API de Control de Stock - Productos", () => {
   });
 
   it("lista productos bajo stock mínimo ordenados por urgencia", async () => {
-    // Producto A: stock 5, mínimo 6 -> faltan 1 (ratio 5/6)
     await request(app)
       .post("/api/productos")
       .send({ nombre: "Avena", precio: 3000, stock: 5, stockMinimo: 6 });
 
-    // Producto B: stock 1, mínimo 10 -> faltan 9 (ratio 0.1, más urgente)
     await request(app)
       .post("/api/productos")
       .send({ nombre: "Glutamina", precio: 18000, stock: 1, stockMinimo: 10 });
 
-    // Producto C: stock 10, mínimo 5 -> no está bajo mínimo
     await request(app)
       .post("/api/productos")
       .send({ nombre: "Multivitamínico", precio: 12000, stock: 10, stockMinimo: 5 });
@@ -191,4 +188,5 @@ describe("API de Control de Stock - Productos", () => {
     expect(resReponerDecimal.status).toBe(400);
     expect(resReponerDecimal.body.error).toBeDefined();
   });
+ 
 });
