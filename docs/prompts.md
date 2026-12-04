@@ -32,6 +32,27 @@ Endpoints requeridos:
 # Formato de salida
 
 Primero el plan detallado para revisar y aprobar. Después de mi aprobación, avanzar historia por historia mostrando tests en rojo, implementación en capas y tests en verde.
+---
+
+## Orden de prompts principales
+1. **Generar el prompt del backend (con ayuda de Claude):** expliqué la idea del control de stock y pedí preguntas antes de armar el prompt con sus cinco partes.
+2. **Backend completo:** aprobación del plan e implementación por historia (`HU-01` a `HU-05`) con tests de integración.
+3. **Documentar la API:** generación de `docs/api.md` a partir del código y los tests.
+4. **Frontend completo:** componentes, servicios, estados de UI (bajo stock mínimo y errores) y tests.
+5. **Tests end-to-end:** recorridos principales con Playwright.
+6. **Deploy:** preparación del proyecto para publicación y variables de entorno (sin exponer valores reales).
+7. **Corrección de validación:** rechazo de cantidades no enteras (`0`, negativas y decimales) y reejecución de tests.
+
+## Prompt generado con ayuda de Claude
+
+**Mi explicación inicial:**
+> Quiero que me ayudes a escribir un prompt para Claude Code. Te explico la idea: tengo que hacer el backend de una app de control de stock (MERN) con tres reglas: vender sin quedar nunca en negativo, reponer solo cantidades mayores a 0 y listar los productos bajo el mínimo por urgencia. Antes de escribir el prompt, haceme las preguntas que necesites.
+
+**Preguntas de Claude y mis respuestas:**
+- **¿Qué significa «por urgencia»?** Menor proporción stock/mínimo primero.
+- **¿Qué devuelve una venta sin stock suficiente?** Error 400 informando el stock disponible.
+- **¿Las cantidades pueden ser decimales?** No: solo enteros mayores a 0.
+- **¿Qué base usan los tests?** Una base en memoria, pidiendo permiso antes de instalar dependencias.
 
 # Criterio de terminado
 
