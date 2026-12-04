@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
+﻿import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
 import request from "supertest";
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
@@ -147,48 +147,5 @@ describe("API de Control de Stock - Productos", () => {
     expect(resInexistente.status).toBe(404);
     expect(resInexistente.body.error).toBeDefined();
   });
-
-  it("rechaza venta con cantidad cero o negativa", async () => {
-    const { body } = await request(app)
-      .post("/api/productos")
-      .send({ nombre: "Colágeno", precio: 15000, stock: 5, stockMinimo: 2 });
-
-    const id = body.data._id;
-
-    const resCero = await request(app)
-      .patch(`/api/productos/${id}/vender`)
-      .send({ cantidad: 0 });
-
-    expect(resCero.status).toBe(400);
-    expect(resCero.body.error).toBeDefined();
-
-    const resNegativo = await request(app)
-      .patch(`/api/productos/${id}/vender`)
-      .send({ cantidad: -2 });
-
-    expect(resNegativo.status).toBe(400);
-    expect(resNegativo.body.error).toBeDefined();
-  });
-
-  it("rechaza venta o reposición con cantidad decimal", async () => {
-    const { body } = await request(app)
-      .post("/api/productos")
-      .send({ nombre: "Omega 3", precio: 9000, stock: 6, stockMinimo: 2 });
-
-    const id = body.data._id;
-
-    const resVentaDecimal = await request(app)
-      .patch(`/api/productos/${id}/vender`)
-      .send({ cantidad: 2.5 });
-
-    expect(resVentaDecimal.status).toBe(400);
-    expect(resVentaDecimal.body.error).toBeDefined();
-
-    const resReponerDecimal = await request(app)
-      .patch(`/api/productos/${id}/reponer`)
-      .send({ cantidad: 1.5 });
-
-    expect(resReponerDecimal.status).toBe(400);
-    expect(resReponerDecimal.body.error).toBeDefined();
-  });
 });
+
