@@ -2,43 +2,21 @@
 
 Aplicación full-stack para gestión de inventario con control de stock mínimo, venta sin stock negativo y reposición de unidades.
 
-## Estructura del proyecto
+## Enlaces del proyecto
+- **Repositorio:** https://github.com/KarenCele/control-stock-integrador
+- **Frontend (Vercel):** https://control-stock-integrador.vercel.app
+- **Backend (Render):** https://control-stock-integrador.onrender.com
+- **Tablero de Trello:** https://trello.com/invite/b/6b0b904e8d60bc35357283b2/ATTIc299a93773b4038c0788e0f53d9237110E675F04/control-de-stock-integrador
 
+## Estructura del proyecto
 - `backend/`: API REST con Node.js, Express y Mongoose (ESM), con pruebas en Vitest y Supertest.
 - `frontend/`: Interfaz web con React y Vite, con pruebas unitarias/de interfaz en Vitest y Testing Library.
-- `docs/`: Documentación técnica (`api.md` y registro de prompts).
+- `e2e/`: Pruebas end-to-end con Playwright.
+- `docs/`: Documentación técnica (`api.md`, `prompts.md` y `reflexion.md`), más `CLAUDE.md` en la raíz con las reglas del proyecto.
 
 ## Variables de entorno
-
-En `backend/.env`:
-
+En `backend/.env` (ver `.env.example`):
 ```env
 MONGODB_URI=tu_cadena_de_conexion_mongodb
 PORT=3000
-```
-
-En `frontend/` (opcional, si el backend no corre en `http://localhost:3000/api/productos`):
-
-```env
-VITE_API_URL=http://localhost:3000/api/productos
-```
-
-## Ejecución local
-
-### 1. Backend
-
-```bash
-cd backend
-npm install
-npm test
-npm start
-```
-
-### 2. Frontend
-
-```bash
-cd frontend
-npm install
-npm test
-npm run dev
-```
+CORS_ORIGIN=http://localhost:5173
